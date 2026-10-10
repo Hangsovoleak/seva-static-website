@@ -60,7 +60,7 @@
 .sv-hero .hl { color: var(--accent); }
 .sv-hero-text p { margin-top: 18px; opacity: 0.9; max-width: 520px; }
 .sv-hero-visual { position: relative; display: flex; justify-content: center; padding: 30px 0; }
-.sv-badge { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--primary); font-size: 0.75rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; box-shadow: var(--shadow); white-space: nowrap; animation: sv-bob 3.5s ease-in-out infinite; }
+.sv-badge { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--primary); font-size: 0.75rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; box-shadow: var(--shadow); white-space: nowrap; z-index: 2; animation: sv-bob 3.5s ease-in-out infinite; }
 .sv-badge-ic { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--white); display: inline-flex; align-items: center; justify-content: center; }
 .sv-badge.b0 { top: 4%; left: 0; } .sv-badge.b1 { top: 22%; right: 0; } .sv-badge.b2 { top: 48%; left: -2%; }
 .sv-badge.b3 { bottom: 20%; right: -2%; } .sv-badge.b4 { bottom: 0; left: 8%; }
