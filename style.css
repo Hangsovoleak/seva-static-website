@@ -132,6 +132,28 @@ p {
   font-size: 0.9rem;
 }
 
+@media (max-width: 640px) {
+  .sv-btn {
+    padding: 8px 18px;
+    font-size: 0.84rem;
+  }
+  .sv-btn-sm {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .sv-btn {
+    padding: 7px 15px;
+    font-size: 0.8rem;
+  }
+  .sv-btn-sm {
+    padding: 5px 12px;
+    font-size: 0.75rem;
+  }
+}
+
 .sv-stores {
   display: flex;
   flex-wrap: wrap;
@@ -1592,6 +1614,110 @@ p {
   line-height: 1.7;
 }
 
+.sv-mv-card ul,
+.sv-mv-list {
+  list-style: disc;
+  padding-left: 20px;
+  color: #4b5563;
+  margin-top: 14px;
+  line-height: 1.65;
+}
+
+.sv-mv-card li,
+.sv-mv-list li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .sv-mv-grid {
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .sv-mv-card {
+    padding: 16px 14px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(44, 63, 150, 0.05);
+  }
+  .sv-mv-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .sv-mv-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sv-mv-tag {
+    font-size: 0.68rem;
+    margin-bottom: 4px;
+  }
+  .sv-mv-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .sv-mv-card p {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .sv-mv-card ul,
+  .sv-mv-list {
+    padding-left: 16px;
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+  .sv-mv-card li,
+  .sv-mv-list li {
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  .sv-mv-card li strong,
+  .sv-mv-list li strong {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .sv-mv-card {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+  .sv-mv-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .sv-mv-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .sv-mv-card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+  }
+  .sv-mv-card p {
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+  .sv-mv-card ul,
+  .sv-mv-list {
+    padding-left: 14px;
+    margin-top: 6px;
+  }
+  .sv-mv-card li,
+  .sv-mv-list li {
+    margin-bottom: 3px;
+    font-size: 0.75rem;
+    line-height: 1.38;
+  }
+  .sv-mv-card li strong,
+  .sv-mv-list li strong {
+    font-size: 0.77rem;
+  }
+}
+
 /* Values Grid */
 .sv-values-grid {
   display: grid;
@@ -1657,6 +1783,58 @@ p {
   line-height: 1.6;
 }
 
+@media (max-width: 640px) {
+  .sv-values-grid {
+    gap: 12px;
+  }
+  .sv-value-card {
+    padding: 15px 13px;
+    border-radius: 14px;
+  }
+  .sv-value-ic {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .sv-value-ic svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sv-value-card h3 {
+    font-size: 0.96rem;
+    margin-bottom: 4px;
+  }
+  .sv-value-card p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 420px) {
+  .sv-value-card {
+    padding: 13px 11px;
+    border-radius: 12px;
+  }
+  .sv-value-ic {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .sv-value-ic svg {
+    width: 15px;
+    height: 15px;
+  }
+  .sv-value-card h3 {
+    font-size: 0.9rem;
+  }
+  .sv-value-card p {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}
+
 /* "How We Keep Trust" Strip */
 .sv-trust-strip {
   background: linear-gradient(135deg, #1d2a68, #2c3f96);
@@ -1667,6 +1845,48 @@ p {
   box-shadow: 0 20px 40px rgba(29, 42, 104, 0.25);
   position: relative;
   overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .sv-trust-strip {
+    padding: 20px 14px;
+    border-radius: 14px;
+    margin: 24px 0;
+  }
+  .sv-trust-head {
+    margin-bottom: 18px;
+  }
+  .sv-trust-head h2 {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .sv-trust-head p {
+    font-size: 0.78rem;
+    line-height: 1.42;
+  }
+  .sv-trust-grid {
+    gap: 12px;
+  }
+  .sv-trust-item {
+    gap: 10px;
+  }
+  .sv-trust-item-ic {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .sv-trust-item-ic svg {
+    width: 16px;
+    height: 16px;
+  }
+  .sv-trust-item h4 {
+    font-size: 0.88rem;
+    margin-bottom: 2px;
+  }
+  .sv-trust-item p {
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
 }
 
 .sv-trust-head {
@@ -1778,6 +1998,8 @@ p {
   border-radius: 999px;
   font-weight: 600;
   transition: all 0.3s ease;
+  display: inline-block;
+  text-align: center;
 }
 
 .sv-btn-outline:hover {
@@ -1787,18 +2009,53 @@ p {
   box-shadow: 0 8px 20px rgba(44, 63, 150, 0.25);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+  .sv-mv-cta {
+    padding: 22px 16px;
+    border-radius: 14px;
+    margin-top: 24px;
+  }
+  .sv-mv-cta h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+  .sv-mv-cta p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
   .sv-cta-btns {
-    flex-direction: column;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 8px;
   }
   .sv-cta-btns .sv-btn,
   .sv-cta-btns .sv-btn-outline {
-    width: 100%;
-    max-width: 280px;
-    text-align: center;
+    width: auto !important;
+    max-width: none !important;
+    padding: 7px 15px !important;
+    font-size: 0.8rem !important;
+    font-weight: 600;
+    line-height: 1.3;
+    border-radius: 999px;
+    border-width: 1.5px;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .sv-cta-btns {
+    gap: 6px;
+  }
+  .sv-cta-btns .sv-btn,
+  .sv-cta-btns .sv-btn-outline {
+    padding: 6px 12px !important;
+    font-size: 0.76rem !important;
   }
 }
 
@@ -2768,25 +3025,29 @@ p {
 @media (max-width: 560px) {
   .sv-topic-grid {
     gap: 12px;
-    margin: 20px 0 32px;
+    margin: 20px 0 28px;
   }
   .sv-topic-card {
-    padding: 18px 16px;
-    border-radius: 14px;
+    padding: 14px 12px;
+    border-radius: 12px;
   }
   .sv-topic-ic {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    margin-bottom: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .sv-topic-ic svg {
+    width: 16px;
+    height: 16px;
   }
   .sv-topic-card h4 {
-    font-size: 0.96rem;
-    margin-bottom: 6px;
+    font-size: 0.92rem;
+    margin-bottom: 4px;
   }
   .sv-topic-card p {
-    font-size: 0.82rem;
-    line-height: 1.5;
+    font-size: 0.78rem;
+    line-height: 1.42;
   }
 }
 
