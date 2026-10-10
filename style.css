@@ -135,37 +135,51 @@ p {
 .sv-stores {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 10px;
+  margin-top: 22px;
 }
 
 .sv-store {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: var(--accent);
   color: var(--white);
-  padding: 10px 20px;
-  border-radius: 14px;
+  padding: 7px 15px;
+  border-radius: 10px;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(13, 150, 104, 0.2);
+  text-decoration: none;
+}
+
+.sv-store svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
 }
 
 .sv-store small {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 400;
   opacity: 0.9;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin-bottom: 1px;
 }
 
 .sv-store span {
-  line-height: 1.2;
+  line-height: 1.15;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
 .sv-store:hover {
   background: var(--accent-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(13, 150, 104, 0.32);
 }
 
 /* ===== Navbar ===== */
@@ -487,13 +501,25 @@ p {
   }
   .sv-stores {
     justify-content: center;
-    gap: 10px;
-    margin-top: 22px;
+    gap: 8px;
+    margin-top: 18px;
   }
   .sv-store {
-    width: 100%;
-    max-width: 290px;
+    width: auto;
+    max-width: 205px;
+    padding: 6px 13px;
+    border-radius: 9px;
     justify-content: center;
+  }
+  .sv-store svg {
+    width: 17px;
+    height: 17px;
+  }
+  .sv-store small {
+    font-size: 0.58rem;
+  }
+  .sv-store span {
+    font-size: 0.8rem;
   }
   .sv-devices {
     max-width: 320px;
