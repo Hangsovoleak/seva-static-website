@@ -142,7 +142,13 @@ document.addEventListener("DOMContentLoaded", () => {
           updateNavbar();
         }
 
-        const navHeight = 70;
+        if (targetEl.classList.contains("sv-accordion-item") && !targetEl.classList.contains("open")) {
+          targetEl.classList.add("open");
+          const header = targetEl.querySelector(".sv-accordion-header");
+          if (header) header.setAttribute("aria-expanded", "true");
+        }
+
+        const navHeight = 85;
         const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
         window.scrollTo({
           top: targetTop,
@@ -690,7 +696,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (targetId && targetId.startsWith("#")) {
         const targetEl = document.querySelector(targetId);
         if (targetEl) {
-          const top = targetEl.getBoundingClientRect().top + window.scrollY - 90;
+          if (targetEl.classList.contains("sv-accordion-item") && !targetEl.classList.contains("open")) {
+            targetEl.classList.add("open");
+            const header = targetEl.querySelector(".sv-accordion-header");
+            if (header) header.setAttribute("aria-expanded", "true");
+          }
+          const offset = window.innerWidth < 992 ? 145 : 90;
+          const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
           window.scrollTo({ top, behavior: "smooth" });
         }
       }
