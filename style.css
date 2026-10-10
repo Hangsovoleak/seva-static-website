@@ -550,7 +550,7 @@ p {
 /* Service Flow Showcase Image */
 .sv-flow-wrap {
   width: 100%;
-  max-width: 460px;
+  max-width: 500px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -559,7 +559,7 @@ p {
 
 .sv-flow-img {
   width: 100%;
-  max-width: 460px;
+  max-width: 500px;
   height: auto;
   display: block;
   filter: drop-shadow(0 20px 42px rgba(44, 63, 150, 0.14));
@@ -575,10 +575,10 @@ p {
 
 @media (max-width: 767px) {
   .sv-flow-wrap {
-    max-width: 340px;
+    max-width: 380px;
   }
   .sv-flow-img {
-    max-width: 320px;
+    max-width: 380px;
   }
 }
 

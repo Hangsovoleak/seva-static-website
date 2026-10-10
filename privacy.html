@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — SEVA</title>
+  <meta name="description" content="SEVA Privacy Policy. How your personal information, location, chat history, and payments are protected in Cambodia.">
+  <meta property="og:title" content="Privacy Policy — SEVA">
+  <meta property="og:description" content="Learn how SEVA collects, uses, and protects your personal data in Cambodia. Transparent, plain-language privacy policy.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/seva-logo-hd.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="seva">
+
+  <!-- 1. Navbar (Shared Layout) -->
+  <header class="sv-nav" id="sv-navbar">
+    <div class="sv-container sv-nav-inner">
+      <a href="index.html#header" class="sv-nav-brand" aria-label="SEVA home">
+        <span class="sv-logo">
+          <img src="images/seva-logo-white.png" alt="SEVA" class="sv-logo-img sv-logo-white">
+          <img src="images/seva-logo-hd.png" alt="SEVA" class="sv-logo-img sv-logo-dark">
+        </span>
+      </a>
+
+      <button class="sv-burger" id="sv-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sv-nav-links">
+        <svg class="sv-burger-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+
+      <nav class="sv-links" id="sv-nav-links" aria-label="Main Navigation">
+        <a href="index.html#description">Description</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#screens">Screens</a>
+
+        <div class="sv-drop" id="sv-extra-drop">
+          <button type="button" id="sv-drop-btn" aria-haspopup="true" aria-expanded="false">
+            Extra
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="sv-drop-menu" id="sv-drop-menu" role="menu">
+            <a href="mission-vision.html" role="menuitem">Mission &amp; Vision</a>
+            <a href="terms.html" role="menuitem">Terms &amp; Conditions</a>
+            <a href="privacy.html" class="active" role="menuitem">Privacy Policy</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Slim Hero Banner with "Last updated" date -->
+  <section class="sv-slim-hero">
+    <div class="sv-shapes" aria-hidden="true">
+      <span class="sv-shape c1"></span>
+      <span class="sv-shape c2"></span>
+      <span class="sv-shape c3"></span>
+    </div>
+    <div class="sv-container">
+      <nav class="sv-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sv-breadcrumb-sep">/</span>
+        <span aria-current="page">Privacy Policy</span>
+      </nav>
+      <h1>Privacy Policy</h1>
+      <p class="sv-slim-subtitle">How SEVA collects, protects, and respects your personal data across our mobile and web marketplace in Cambodia.</p>
+      <div class="sv-meta-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span>Last updated: October 10, 2026 &bull; Compliant with Cambodian E-Commerce &amp; Consumer Protection Laws</span>
+      </div>
+    </div>
+    <svg class="sv-curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#ffffff" d="M0,45 C320,85 720,5 1440,55 L1440,90 L0,90 Z" />
+    </svg>
+  </section>
+
+  <!-- 3. Main Privacy Layout (Sticky Sidebar TOC + Content) -->
+  <main class="sv-container sv-legal-layout">
+
+    <!-- Sticky Table of Contents (Desktop) -->
+    <aside class="sv-legal-sidebar" aria-label="Table of Contents">
+      <div class="sv-toc">
+        <span class="sv-toc-title">Privacy Topics</span>
+        <nav class="sv-toc-nav">
+          <a href="#data-table" class="sv-toc-link">Data at a Glance</a>
+          <a href="#topics" class="sv-toc-link">What Data We Collect</a>
+          <a href="#visibility" class="sv-toc-link">Provider Visibility Notice</a>
+          <a href="#rights" class="sv-toc-link">Your Rights &amp; Data Deletion</a>
+          <a href="#cookies" class="sv-toc-link">Cookie Preferences</a>
+          <a href="#security" class="sv-toc-link">Security &amp; Retention</a>
+          <a href="#children" class="sv-toc-link">Age Restriction (18+)</a>
+          <a href="#contact" class="sv-toc-link">Privacy Contact &amp; Office</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Legal Content Body -->
+    <article class="sv-legal-content">
+
+      <!-- Mobile Dropdown Selector for TOC -->
+      <div class="sv-toc-mobile">
+        <label for="sv-toc-select">Jump to Section:</label>
+        <select id="sv-toc-select" class="sv-toc-select">
+          <option value="#data-table">Data at a Glance</option>
+          <option value="#topics">What Data We Collect</option>
+          <option value="#visibility">Provider Visibility Notice</option>
+          <option value="#rights">Your Rights &amp; Data Deletion</option>
+          <option value="#cookies">Cookie Preferences</option>
+          <option value="#security">Security &amp; Retention</option>
+          <option value="#children">Age Restriction (18+)</option>
+          <option value="#contact">Privacy Contact &amp; Office</option>
+        </select>
+      </div>
+
+      <!-- Section 1: "Your data at a glance" Table -->
+      <section id="data-table">
+        <h2>Your data at a glance</h2>
+        <p>We believe in total transparency. Here is an easy summary of every piece of data SEVA collects, why we need it, and who is allowed to view it:</p>
+
+        <div class="sv-data-table-wrap">
+          <table class="sv-data-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 28%;">What we collect</th>
+                <th scope="col" style="width: 38%;">Why we collect it</th>
+                <th scope="col" style="width: 34%;">Who can see it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Name, Phone &amp; Avatar</strong></td>
+                <td>Account creation, SMS OTP login, identity verification, and booking coordination.</td>
+                <td>SEVA platform team and your confirmed service technician (only while job is active).</td>
+              </tr>
+              <tr>
+                <td><strong>Service Address / GPS Location</strong></td>
+                <td>To display nearby service providers ("Near Me"), calculate technician arrival distance, and navigate to the job site.</td>
+                <td>Your confirmed provider during an active booking window. Never shared publicly.</td>
+              </tr>
+              <tr>
+                <td><strong>Booking Details &amp; Chat History</strong></td>
+                <td>To facilitate direct communication, track order milestones, provide receipts, and resolve customer disputes.</td>
+                <td>You, your provider, and SEVA dispute mediation personnel (only upon dispute request).</td>
+              </tr>
+              <tr>
+                <td><strong>Payment References &amp; Invoices</strong></td>
+                <td>To process escrow deposits and disburse provider payouts via domestic banking partners (ABA, Wing, Bakong).</td>
+                <td>Licensed banking payment gateways and SEVA accounting. Card numbers are never stored on SEVA servers.</td>
+              </tr>
+              <tr>
+                <td><strong>Device Diagnostics &amp; Cookies</strong></td>
+                <td>App stability, crash prevention, remembering preferences, and optimizing performance.</td>
+                <td>Strictly internal SEVA technical infrastructure. Never sold or rented to third-party ad networks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Icon Cards for the Main Topics -->
+      <section id="topics">
+        <h2>Detailed breakdown of data categories</h2>
+        <p>We limit data collection strictly to what is necessary to connect you with trusted local service professionals.</p>
+
+        <div class="sv-topic-grid">
+          <!-- Card 1: Account Info -->
+          <div class="sv-topic-card">
+            <div class="sv-topic-ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h4>Account Information</h4>
+            <p>Your name, mobile phone number, and optional email address. We use phone numbers for passwordless, secure OTP verification and emergency dispatch alerts.</p>
+          </div>
+
+          <!-- Card 2: Location Data -->
+          <div class="sv-topic-card">
+            <div class="sv-topic-ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <h4>Location ("Near Me")</h4>
+            <p>Your approximate or precise location is used <strong>only while the app is actively open</strong> or during an active order. We never monitor your physical whereabouts in the background when the app is closed.</p>
+          </div>
+
+          <!-- Card 3: Booking & Chat History -->
+          <div class="sv-topic-card">
+            <div class="sv-topic-ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h4>Booking &amp; Chat History</h4>
+            <p>In-app text chats, voice notes, and job photos sent between you and providers are stored securely. This ensures transparent order history and protects you if an escrow dispute arises.</p>
+          </div>
+
+          <!-- Card 4: Payments -->
+          <div class="sv-topic-card">
+            <div class="sv-topic-ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg>
+            </div>
+            <h4>Payment Processing</h4>
+            <p>All digital payments are tokenized and processed through accredited Cambodian payment institutions (such as ABA Pay and Wing). SEVA never stores your credit card CVVs or bank login credentials.</p>
+          </div>
+
+          <!-- Card 5: Device & Cookies -->
+          <div class="sv-topic-card">
+            <div class="sv-topic-ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                <line x1="6" y1="6" x2="6.01" y2="6" />
+                <line x1="6" y1="18" x2="6.01" y2="18" />
+              </svg>
+            </div>
+            <h4>Device &amp; Cookies</h4>
+            <p>Standard anonymous telemetry (device model, operating system, crash logs) helps our engineering team fix bugs and maintain quick response times on mobile networks in Cambodia.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Provider Visibility Notice -->
+      <section id="visibility">
+        <h2>Provider visibility notice</h2>
+        <div class="sv-callout-notice accent">
+          <strong>WHEN CAN A SERVICE PROVIDER SEE YOUR PHONE NUMBER?</strong>
+          <p>Your telephone number is strictly hidden while browsing providers. A provider can view your contact number <strong>only after you confirm a booking request and the provider officially accepts the job</strong>. Furthermore, providers are contractually and legally bound to contact you exclusively regarding the fulfillment of that specific service request. Contacting customers for unsolicited advertising or off-platform harassment results in immediate provider termination.</p>
+        </div>
+      </section>
+
+      <!-- Section 4: Your Rights & Data Deletion -->
+      <section id="rights">
+        <h2>Your rights regarding your data</h2>
+        <p>Under SEVA policy and Cambodian consumer protection principles, you maintain full authority over your personal information:</p>
+
+        <ul>
+          <li><strong>Right to Access:</strong> You can review your profile information, booking invoices, and chat logs at any time in the app settings.</li>
+          <li><strong>Right to Rectification:</strong> If your name, telephone number, or address changes, you can edit your profile directly or contact customer support for instant correction.</li>
+          <li><strong>Right to Data Portability:</strong> You may request an export of your historical order receipts and transaction summaries.</li>
+          <li><strong>Right to Erasure (Deletion):</strong> You have the legal right to request the complete deletion of your account and associated personal data at any time.</li>
+        </ul>
+
+        <div style="background: var(--tint); border: 1px solid rgba(44, 63, 150, 0.12); border-radius: 14px; padding: 22px; margin-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <strong style="color: var(--primary); display: block; font-size: 1rem;">Want to close your account or delete your data?</strong>
+            <span style="color: #6b7280; font-size: 0.88rem;">We will permanently erase your profile, address records, and messages within 7 business days.</span>
+          </div>
+          <button type="button" class="sv-btn" style="background: #dc2626;" data-action="delete-data">Request Data Deletion</button>
+        </div>
+      </section>
+
+      <!-- Section 5: Cookie Preferences Panel -->
+      <section id="cookies">
+        <h2>Cookie preferences</h2>
+        <p>Manage how cookies and local storage tokens are used on SEVA’s web interface. You can adjust your consent at any time.</p>
+
+        <div class="sv-cookie-panel">
+          <h3>Interactive Cookie Controls</h3>
+          <p>We use essential tokens to keep you logged in and ensure secure checkout sessions. You may toggle optional performance metrics.</p>
+
+          <div class="sv-cookie-items">
+            <!-- 1. Essential -->
+            <div class="sv-cookie-item">
+              <div class="sv-cookie-item-info">
+                <strong>Strictly Essential Cookies</strong>
+                <span>Required for core security, session authentication, and escrow checkout. Cannot be disabled.</span>
+              </div>
+              <span class="sv-cookie-badge-locked">Always Active</span>
+            </div>
+
+            <!-- 2. Analytics -->
+            <div class="sv-cookie-item">
+              <div class="sv-cookie-item-info">
+                <strong>Analytics &amp; Performance Cookies</strong>
+                <span>Helps us measure anonymous page load speeds and optimize server performance in Phnom Penh.</span>
+              </div>
+              <label class="sv-toggle" aria-label="Toggle analytics cookies">
+                <input type="checkbox" id="sv-cookie-analytics" checked>
+                <span class="sv-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="sv-save-cookies" class="sv-btn sv-btn-sm">Save Preferences</button>
+        </div>
+      </section>
+
+      <!-- Section 6: Security, Retention & Age Restriction -->
+      <section id="security">
+        <h2>Security standards and data retention</h2>
+        <p>SEVA employs industry-standard administrative, physical, and technical defenses:</p>
+        <ul>
+          <li>All network communication is encrypted in transit using <strong>TLS 1.3 encryption</strong> with strict HTTPS transport security.</li>
+          <li>Sensitive identifiers and tokens are encrypted at rest using AES-256 standard cryptographic suites.</li>
+          <li>We retain booking records and financial receipts for <strong>three (3) years</strong> following job completion in compliance with Cambodian commercial taxation and dispute audit obligations, after which data is safely purged.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>Children's privacy and age requirement</h2>
+        <p>SEVA does not knowingly collect personal data from anyone under the age of 18. If a parent or guardian discovers that a minor has registered without consent, please contact us immediately, and we will terminate the account and purge all associated records without delay.</p>
+      </section>
+
+      <!-- Section 7: Privacy Contact Card -->
+      <section id="contact">
+        <h2>Contact our Data Protection Officer</h2>
+        <p>If you have any questions, wish to exercise your data rights, or want to report a privacy concern, our privacy officer is ready to assist:</p>
+
+        <div class="sv-dispute-card" style="margin-top: 16px;">
+          <h3>SEVA Privacy &amp; Legal Office</h3>
+          <p>We respond to all verified privacy requests within 48 business hours.</p>
+
+          <div class="sv-dispute-channels">
+            <div class="sv-dispute-channel">
+              <div class="sv-dispute-channel-ic">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" />
+                </svg>
+              </div>
+              <div>
+                <strong>Privacy Officer</strong>
+                <span><a href="mailto:sevaservicekh@gmail.com" style="color:inherit;">sevaservicekh@gmail.com</a></span>
+              </div>
+            </div>
+
+            <div class="sv-dispute-channel">
+              <div class="sv-dispute-channel-ic">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+                </svg>
+              </div>
+              <div>
+                <strong>Direct Line</strong>
+                <span><a href="tel:+85593303606" style="color:inherit;">+855 93 303 606</a></span>
+              </div>
+            </div>
+
+            <div class="sv-dispute-channel">
+              <div class="sv-dispute-channel-ic">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <strong>Location</strong>
+                <span>Phnom Penh, Cambodia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- 4. Footer (Shared Layout) -->
+  <footer class="sv-footer">
+    <div class="sv-container sv-foot-grid">
+      <div>
+        <h3>About Us</h3>
+        <p>SEVA is a direct-booking platform that connects customers with verified service providers. Transparent pricing, safe deposits and real support, every day.</p>
+      </div>
+
+      <div>
+        <h3>Contact Info</h3>
+        <ul class="sv-contact">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+            </svg>
+            Phnom Penh, Cambodia
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" />
+            </svg>
+            <a href="mailto:sevaservicekh@gmail.com">sevaservicekh@gmail.com</a>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+            <a href="tel:+85593303606">+855 93 303 606</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>More information</h3>
+        <ul class="sv-contact">
+          <li><a href="mission-vision.html">Mission &amp; Vision</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="privacy.html" style="font-weight: 600; color: var(--accent);">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sv-container sv-foot-bottom">
+      <div class="sv-social">
+        <a href="https://www.facebook.com/share/18z55Vxjjy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z" />
+          </svg>
+        </a>
+        <a href="https://t.me/Seva_khmer" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.5 3.5 2.6 10.8c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.1-1.3zM9 13.6l9.3-5.9-7.5 7-.3 3.2z" />
+          </svg>
+        </a>
+        <a href="https://www.tiktok.com/@seva_khmer?_r=1&_t=ZS-99hUVx07G2n" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.5 3c.4 2.2 1.9 3.6 4 3.8v3.3a7.4 7.4 0 0 1-4-1.3v6.3a5.9 5.9 0 1 1-5.9-5.9h.6v3.4a2.6 2.6 0 1 0 2 2.5V3z" />
+          </svg>
+        </a>
+      </div>
+      <p id="sv-copyright">&copy; <span id="sv-year">2026</span> SEVA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 5. Back to Top Button -->
+  <button class="sv-top" id="sv-back-to-top" aria-label="Back to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <!-- 6. Shared Modal Overlay -->
+  <div class="sv-overlay" id="sv-info-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sv-modal-title">
+    <div class="sv-modal" id="sv-modal-content">
+      <button class="sv-close" id="sv-modal-close" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <h3 id="sv-modal-title">Modal Title</h3>
+      <div id="sv-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
