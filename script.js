@@ -208,10 +208,77 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeInfoModal() {
     if (!infoOverlay) return;
     infoOverlay.classList.remove("active");
+    infoOverlay.classList.remove("open");
     if (!lightboxOverlay || !lightboxOverlay.classList.contains("active")) {
       document.body.style.overflow = "";
     }
   }
+
+  /* ---------- Coming Soon Modal for Store Buttons ---------- */
+  function showComingSoonModal() {
+    if (!infoOverlay || !modalTitle || !modalBody) return;
+
+    modalTitle.innerHTML = `
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:42px; height:42px; border-radius:12px; background:rgba(13,150,104,0.12); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+        </span>
+        <span style="font-size:1.35rem; font-weight:700; color:var(--primary);">Coming Soon!</span>
+      </div>
+    `;
+
+    modalBody.innerHTML = `
+      <div style="padding-top:6px;">
+        <p style="font-size:1.02rem; line-height:1.6; color:#374151; margin-bottom:18px;">
+          The <strong>SEVA</strong> mobile application is currently in development and will soon be available for download on both the <strong>Apple App Store</strong> and <strong>Google Play Store</strong>.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+          <span style="display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; color:#1e293b; padding:8px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8s2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
+            App Store • Coming Soon
+          </span>
+          <span style="display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; color:#1e293b; padding:8px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7zm3.6-3.6 2.9 1.7c.8.5.8 1.6 0 2.1l-2.9 1.7-2.6-2.6 2.6-2.9zM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7z"/></svg>
+            Google Play • Coming Soon
+          </span>
+        </div>
+
+        <p style="font-size:0.92rem; color:#64748b; line-height:1.55; margin-bottom:22px;">
+          Be the first to know when we launch in Phnom Penh! Join our Telegram community for official release notifications, technician onboarding updates, and early promotions.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="https://t.me/Seva_khmer" target="_blank" rel="noopener noreferrer" class="sv-btn" style="text-align:center; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.5 2.6 10.8c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.1-1.3zM9 13.6l9.3-5.9-7.5 7-.3 3.2z"/></svg>
+            Join Telegram for Launch Updates
+          </a>
+          <button type="button" class="sv-btn-outline sv-modal-dismiss" style="width:100%; text-align:center; justify-content:center;">
+            Got it
+          </button>
+        </div>
+      </div>
+    `;
+
+    infoOverlay.classList.add("active");
+    infoOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    const dismissBtn = modalBody.querySelector(".sv-modal-dismiss");
+    if (dismissBtn) {
+      dismissBtn.addEventListener("click", closeInfoModal);
+    }
+  }
+
+  // Bind store buttons to Coming Soon popup
+  document.querySelectorAll(".sv-store, [data-action='coming-soon']").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      showComingSoonModal();
+    });
+  });
 
   document.querySelectorAll(".sv-modal-trigger").forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -504,22 +571,55 @@ document.addEventListener("DOMContentLoaded", () => {
           statsTriggered = true;
           statsObserver.disconnect();
 
-          const duration = 1800;
+          const duration = 1600;
           const startTime = performance.now();
 
-          const targets = Array.from(statNumbers).map((el) =>
-            parseInt(el.getAttribute("data-target"), 10)
-          );
+          const configs = Array.from(statNumbers).map((el) => {
+            const hasMin = el.hasAttribute("data-min");
+            const hasMax = el.hasAttribute("data-max");
+            const hasTarget = el.hasAttribute("data-target");
+            const suffix = el.getAttribute("data-suffix") || "";
+            const format = el.getAttribute("data-format");
+
+            if (hasMin && hasMax) {
+              return {
+                type: "range",
+                min: parseInt(el.getAttribute("data-min"), 10) || 0,
+                max: parseInt(el.getAttribute("data-max"), 10) || 0,
+                format: format || "{min} - {max}",
+                suffix: suffix
+              };
+            } else if (hasTarget) {
+              return {
+                type: "single",
+                target: parseInt(el.getAttribute("data-target"), 10) || 0,
+                suffix: suffix
+              };
+            }
+            return { type: "static" };
+          });
 
           function step(currentTime) {
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            // Cubic ease-out: 1 - (1 - p)^3
+            // Cubic ease-out: 1 - (1 - progress)^3
             const ease = 1 - Math.pow(1 - progress, 3);
 
             statNumbers.forEach((el, i) => {
-              const currentVal = Math.round(targets[i] * ease);
-              el.textContent = `${currentVal.toLocaleString()}+`;
+              const cfg = configs[i];
+              if (!cfg || cfg.type === "static") return;
+
+              if (cfg.type === "range") {
+                const curMin = Math.round(cfg.min * ease);
+                const curMax = Math.round(cfg.max * ease);
+                const text = cfg.format
+                  .replace("{min}", curMin.toLocaleString())
+                  .replace("{max}", curMax.toLocaleString());
+                el.textContent = `${text}${cfg.suffix}`;
+              } else if (cfg.type === "single") {
+                const curVal = Math.round(cfg.target * ease);
+                el.textContent = `${curVal.toLocaleString()}${cfg.suffix}`;
+              }
             });
 
             if (progress < 1) {

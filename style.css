@@ -808,11 +808,14 @@ p {
   text-align: center;
 }
 
-.sv-stats strong {
+.sv-stats strong,
+.sv-stat-num {
   display: block;
-  font-size: 2.2rem;
+  font-size: clamp(1.4rem, 2.3vw, 2.2rem);
   color: var(--accent);
   font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
 }
 
 .sv-stats span {
@@ -957,7 +960,8 @@ p {
   backdrop-filter: blur(4px);
 }
 
-.sv-overlay.active {
+.sv-overlay.active,
+.sv-overlay.open {
   display: flex;
 }
 
