@@ -272,22 +272,24 @@ p {
   right: 0;
   background: var(--white);
   color: var(--primary);
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 4px;
   padding: 0 20px;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.35s ease;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
-  border-bottom: 1px solid rgba(44, 63, 150, 0.08);
+  box-shadow: none;
+  border-bottom: none;
 }
 
 .sv-links.open {
+  display: flex;
   max-height: calc(100vh - var(--nav-h));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 14px 20px 24px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(44, 63, 150, 0.08);
 }
 
 .sv-links > a,
@@ -1328,6 +1330,7 @@ p {
 @media (min-width: 1024px) {
   .sv-burger { display: none; }
   .sv-links {
+    display: flex;
     position: static;
     flex-direction: row;
     align-items: center;
