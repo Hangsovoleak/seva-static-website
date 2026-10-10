@@ -361,8 +361,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function calcPerView() {
     const w = window.innerWidth;
-    if (w >= 1024) return 4;
-    if (w >= 768) return 2;
+    if (w >= 1200) return 4;
+    if (w >= 900) return 3;
+    if (w >= 600) return 2;
     return 1;
   }
 
