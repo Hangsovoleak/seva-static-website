@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEVA — One Tap Trusted Direct Booking</title>
+  <meta name="description" content="Book verified service providers directly in one tap. Transparent pricing, safe deposits, real-time chat and 24h support.">
+  <meta property="og:title" content="SEVA — One Tap Trusted Direct Booking">
+  <meta property="og:description" content="Book verified service providers directly in one tap. Transparent pricing, safe deposits, real-time chat and 24h support.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/seva-logo-hd.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="seva">
+
+  <!-- 1. Navbar -->
+  <header class="sv-nav" id="sv-navbar">
+    <div class="sv-container sv-nav-inner">
+      <a href="#header" class="sv-nav-brand" aria-label="SEVA home">
+        <span class="sv-logo">
+          <img src="images/seva-logo-white.png" alt="SEVA" class="sv-logo-img sv-logo-white">
+          <img src="images/seva-logo-hd.png" alt="SEVA" class="sv-logo-img sv-logo-dark">
+        </span>
+      </a>
+
+      <button class="sv-burger" id="sv-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sv-nav-links">
+        <svg class="sv-burger-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+
+      <nav class="sv-links" id="sv-nav-links" aria-label="Main Navigation">
+        <a href="#description" data-nav="description">Description</a>
+        <a href="#features" data-nav="features">Features</a>
+        <a href="#screens" data-nav="screens">Screens</a>
+
+        <div class="sv-drop" id="sv-extra-drop">
+          <button type="button" id="sv-drop-btn" aria-haspopup="true" aria-expanded="false">
+            Extra
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="sv-drop-menu" id="sv-drop-menu" role="menu">
+            <a href="mission-vision.html" role="menuitem">Mission &amp; Vision</a>
+            <a href="terms.html" role="menuitem">Terms &amp; Conditions</a>
+            <a href="privacy.html" role="menuitem">Privacy Policy</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section id="header" class="sv-hero">
+    <div class="sv-shapes" aria-hidden="true">
+      <span class="sv-shape c1"></span>
+      <span class="sv-shape c2"></span>
+      <span class="sv-shape c3"></span>
+      <span class="sv-shape c4"></span>
+      <span class="sv-shape d1"></span>
+    </div>
+
+    <div class="sv-container sv-hero-grid">
+      <div class="sv-hero-text">
+        <h1>SEVA: <span class="hl">Trusted</span> services, one tap away</h1>
+        <p>One Tap Trusted Direct Booking. Find verified providers, book directly and pay safely — all in one app.</p>
+        <div class="sv-stores">
+          <a class="sv-store" href="#" aria-label="Download on the App Store">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8s2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z" />
+            </svg>
+            <span><small>Download on the</small>App Store</span>
+          </a>
+          <a class="sv-store" href="#" aria-label="Get it on Google Play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7zm3.6-3.6 2.9 1.7c.8.5.8 1.6 0 2.1l-2.9 1.7-2.6-2.6 2.6-2.9zM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7z" />
+            </svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sv-hero-visual">
+        <div class="sv-devices" role="img" aria-label="SEVA on MacBook and iPhone">
+          <img src="images/MacBook Pro.png" alt="SEVA on MacBook Pro" class="sv-device-laptop">
+          <img src="images/01-portrait.png" alt="SEVA on iPhone" class="sv-device-phone">
+        </div>
+
+        <span class="sv-badge b0">
+          <span class="sv-badge-ic">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          Pricing Transparency
+        </span>
+
+        <span class="sv-badge b1">
+          <span class="sv-badge-ic">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          Simple Request Flow
+        </span>
+
+        <span class="sv-badge b2">
+          <span class="sv-badge-ic">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          Safe &amp; Reliable
+        </span>
+
+        <span class="sv-badge b3">
+          <span class="sv-badge-ic">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          Tracking Order
+        </span>
+
+        <span class="sv-badge b4">
+          <span class="sv-badge-ic">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          24 Hours Customer Service
+        </span>
+      </div>
+    </div>
+
+    <svg class="sv-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120V40c240 60 480 80 720 60s480-80 720-60v80z" fill="var(--white)" />
+    </svg>
+  </section>
+
+  <!-- 3. Description Section -->
+  <section id="description" class="sv-section">
+    <div class="sv-container sv-two">
+      <div class="sv-reveal sv-center">
+        <div class="sv-flow-wrap">
+          <img src="images/SEVA 5.10.26(2).png" alt="SEVA Service Request Flow" class="sv-flow-img" loading="lazy">
+        </div>
+      </div>
+
+      <div class="sv-reveal" style="transition-delay: 100ms;">
+        <h2>Save the hassle and request service here</h2>
+        <p>SEVA connects you directly with trusted local service providers. No middlemen, no guesswork — just tap, book, and get it done.</p>
+
+        <ul class="sv-check">
+          <li>
+            <span class="sv-ic-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            Browse providers near you
+          </li>
+          <li>
+            <span class="sv-ic-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            Pay only a deposit after confirmation
+          </li>
+          <li>
+            <span class="sv-ic-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            Certified and verified providers
+          </li>
+        </ul>
+
+        <div class="sv-tabs" role="tablist" aria-label="Feature Tabs">
+          <button type="button" role="tab" class="active" data-tab="0" aria-selected="true" aria-controls="sv-tab-panel">Schedule</button>
+          <button type="button" role="tab" data-tab="1" aria-selected="false" aria-controls="sv-tab-panel">Tracking</button>
+          <button type="button" role="tab" data-tab="2" aria-selected="false" aria-controls="sv-tab-panel">Payment</button>
+        </div>
+
+        <div class="sv-tab-panel" id="sv-tab-panel" role="tabpanel">
+          <strong id="sv-tab-title">Book whenever it suits you</strong>
+          <ul class="sv-check" id="sv-tab-items">
+            <li>
+              <span class="sv-ic-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              Easy booking 7 days a week
+            </li>
+            <li>
+              <span class="sv-ic-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              Direct chat with your provider
+            </li>
+            <li>
+              <span class="sv-ic-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              Request accepted once the deposit is confirmed
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Features Section -->
+  <section id="features" class="sv-section tint">
+    <div class="sv-container">
+      <div class="sv-reveal sv-head">
+        <h2>Why choose us</h2>
+        <p>Everything you need to book with confidence.</p>
+        <span class="sv-divider"></span>
+      </div>
+
+      <div class="sv-feat-grid">
+        <div class="sv-feat-col">
+          <!-- Card 1 -->
+          <div class="sv-reveal sv-card" style="transition-delay: 0ms;">
+            <span class="sv-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            </span>
+            <div>
+              <h3>Schedule booking</h3>
+              <p>Pick a date and time that works for you, any day of the week.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="sv-reveal sv-card" style="transition-delay: 120ms;">
+            <span class="sv-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
+            <div>
+              <h3>Service integrity</h3>
+              <p>Clear pricing and honest providers, with no hidden surprises.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="sv-reveal sv-card" style="transition-delay: 240ms;">
+            <span class="sv-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z" />
+              </svg>
+            </span>
+            <div>
+              <h3>24H Customer Service Specialist</h3>
+              <p>Real people ready to help you around the clock.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sv-reveal sv-center sv-feat-phone">
+          <img src="images/01-portrait.png" alt="SEVA App Features" class="sv-device-single" loading="lazy">
+        </div>
+
+        <div class="sv-feat-col">
+          <!-- Card 4 -->
+          <div class="sv-reveal sv-card" style="transition-delay: 0ms;">
+            <span class="sv-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11V5a2 2 0 1 1 4 0v6" />
+                <path d="M13 11h4a2 2 0 0 1 2 2v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l2 2" />
+              </svg>
+            </span>
+            <div>
+              <h3>Easy request flow</h3>
+              <p>Describe what you need and send a request in seconds.</p>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="sv-reveal sv-card" style="transition-delay: 120ms;">
+            <span class="sv-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6" />
+              </svg>
+            </span>
+            <div>
+              <h3>Certified vendor</h3>
+              <p>Every provider is checked and verified before joining.</p>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="sv-reveal sv-card" style="transition-delay: 240ms;">
+            <span class="sv-ic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+            <div>
+              <h3>Real-Time chat</h3>
+              <p>Talk directly with your provider before and during the job.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Screens Carousel Section -->
+  <section id="screens" class="sv-section">
+    <div class="sv-container">
+      <div class="sv-reveal sv-head">
+        <h2>App screenshots</h2>
+        <span class="sv-divider"></span>
+      </div>
+
+      <div class="sv-carousel" id="sv-carousel" aria-roledescription="carousel" aria-label="App Screenshots">
+        <button class="sv-arrow l" id="sv-carousel-prev" aria-label="Previous screen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div class="sv-viewport" id="sv-carousel-viewport">
+          <div class="sv-track" id="sv-carousel-track">
+            <!-- Screen 1 -->
+            <button type="button" class="sv-slide" data-screen-index="0" aria-label="Open screenshot 1">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 1">
+                <div class="sv-screen">
+                  <img src="images/01.jpg" alt="Screenshot 1" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">01</span>
+            </button>
+            <!-- Screen 2 -->
+            <button type="button" class="sv-slide" data-screen-index="1" aria-label="Open screenshot 2">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 2">
+                <div class="sv-screen">
+                  <img src="images/02.jpg" alt="Screenshot 2" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">02</span>
+            </button>
+            <!-- Screen 3 -->
+            <button type="button" class="sv-slide" data-screen-index="2" aria-label="Open screenshot 3">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 3">
+                <div class="sv-screen">
+                  <img src="images/03.jpg" alt="Screenshot 3" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">03</span>
+            </button>
+            <!-- Screen 4 -->
+            <button type="button" class="sv-slide" data-screen-index="3" aria-label="Open screenshot 4">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 4">
+                <div class="sv-screen">
+                  <img src="images/04.jpg" alt="Screenshot 4" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">04</span>
+            </button>
+            <!-- Screen 5 -->
+            <button type="button" class="sv-slide" data-screen-index="4" aria-label="Open screenshot 5">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 5">
+                <div class="sv-screen">
+                  <img src="images/05.jpg" alt="Screenshot 5" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">05</span>
+            </button>
+            <!-- Screen 6 -->
+            <button type="button" class="sv-slide" data-screen-index="5" aria-label="Open screenshot 6">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 6">
+                <div class="sv-screen">
+                  <img src="images/06.jpg" alt="Screenshot 6" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">06</span>
+            </button>
+            <!-- Screen 7 -->
+            <button type="button" class="sv-slide" data-screen-index="6" aria-label="Open screenshot 7">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 7">
+                <div class="sv-screen">
+                  <img src="images/07.jpg" alt="Screenshot 7" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">07</span>
+            </button>
+            <!-- Screen 8 -->
+            <button type="button" class="sv-slide" data-screen-index="7" aria-label="Open screenshot 8">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 8">
+                <div class="sv-screen">
+                  <img src="images/08.jpg" alt="Screenshot 8" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">08</span>
+            </button>
+            <!-- Screen 9 -->
+            <button type="button" class="sv-slide" data-screen-index="8" aria-label="Open screenshot 9">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 9">
+                <div class="sv-screen">
+                  <img src="images/09.jpg" alt="Screenshot 9" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">09</span>
+            </button>
+            <!-- Screen 10 -->
+            <button type="button" class="sv-slide" data-screen-index="9" aria-label="Open screenshot 10">
+              <div class="sv-phone sm" role="img" aria-label="Screenshot 10">
+                <div class="sv-screen">
+                  <img src="images/10.jpg" alt="Screenshot 10" class="sv-screen-img" loading="lazy">
+                </div>
+              </div>
+              <span class="sv-cap">10</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="sv-arrow r" id="sv-carousel-next" aria-label="Next screen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+
+        <div class="sv-dots" id="sv-carousel-dots" role="tablist" aria-label="Carousel pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Stats Section -->
+  <section class="sv-stats" id="sv-stats-section" aria-label="SEVA in numbers">
+    <div class="sv-container sv-stats-grid">
+      <div>
+        <strong data-target="150" class="sv-stat-num">0+</strong>
+        <span>Vendors</span>
+      </div>
+      <div>
+        <strong data-target="2500" class="sv-stat-num">0+</strong>
+        <span>Issues Solved</span>
+      </div>
+      <div>
+        <strong data-target="20" class="sv-stat-num">0+</strong>
+        <span>Services</span>
+      </div>
+      <div>
+        <strong data-target="1200" class="sv-stat-num">0+</strong>
+        <span>Good Reviews</span>
+      </div>
+      <div>
+        <strong data-target="300" class="sv-stat-num">0+</strong>
+        <span>Orders per week</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Download Section -->
+  <section id="download" class="sv-download">
+    <div class="sv-shapes" aria-hidden="true">
+      <span class="sv-shape c1"></span>
+      <span class="sv-shape c2"></span>
+      <span class="sv-shape d1"></span>
+    </div>
+
+    <div class="sv-container sv-two">
+      <div class="sv-reveal">
+        <h2>Don't waste your time finding services anymore. Download now!</h2>
+        <p>Join thousands of customers booking trusted providers with SEVA. It's free to download.</p>
+        <div class="sv-stores">
+          <a class="sv-store" href="#" aria-label="Download on the App Store">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8s2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z" />
+            </svg>
+            <span><small>Download on the</small>App Store</span>
+          </a>
+          <a class="sv-store" href="#" aria-label="Get it on Google Play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7zm3.6-3.6 2.9 1.7c.8.5.8 1.6 0 2.1l-2.9 1.7-2.6-2.6 2.6-2.9zM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7z" />
+            </svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sv-reveal sv-center" style="transition-delay: 100ms;">
+        <img src="images/01-portrait.png" alt="SEVA App Preview" class="sv-device-single float" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="sv-footer">
+    <div class="sv-container sv-foot-grid">
+      <div>
+        <h3>About Us</h3>
+        <p>SEVA is a direct-booking platform that connects customers with verified service providers. Transparent pricing, safe deposits and real support, every day.</p>
+      </div>
+
+      <div>
+        <h3>Contact Info</h3>
+        <ul class="sv-contact">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+            </svg>
+            Phnom Penh, Cambodia
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" />
+            </svg>
+            <a href="mailto:hello@seva.app">hello@seva.app</a>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+            <a href="tel:+85523999888">+855 23 999 888</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>More information</h3>
+        <ul class="sv-contact">
+          <li><a href="mission-vision.html">Mission &amp; Vision</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sv-container sv-foot-bottom">
+      <div class="sv-social">
+        <a href="#" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.5 3.5 2.6 10.8c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.1-1.3zM9 13.6l9.3-5.9-7.5 7-.3 3.2z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.5 3c.4 2.2 1.9 3.6 4 3.8v3.3a7.4 7.4 0 0 1-4-1.3v6.3a5.9 5.9 0 1 1-5.9-5.9h.6v3.4a2.6 2.6 0 1 0 2 2.5V3z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15V9l5.8 3z" />
+          </svg>
+        </a>
+      </div>
+      <p id="sv-copyright">&copy; <span id="sv-year">2026</span> SEVA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 9. Back to Top Button -->
+  <button class="sv-top" id="sv-back-to-top" aria-label="Back to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <!-- 10. Information Modals (Mission, Terms, Privacy) -->
+  <div class="sv-overlay" id="sv-info-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sv-modal-title">
+    <div class="sv-modal" id="sv-modal-content">
+      <button class="sv-close" id="sv-modal-close" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <h3 id="sv-modal-title">Modal Title</h3>
+      <div id="sv-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 11. Lightbox Modal for Screenshots -->
+  <div class="sv-overlay dark" id="sv-lightbox-overlay" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <button class="sv-close light" id="sv-lightbox-close" aria-label="Close lightbox">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="sv-lightbox" id="sv-lightbox-container">
+      <div id="sv-lightbox-phone-wrapper"></div>
+      <p id="sv-lightbox-caption">Screen 1</p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
