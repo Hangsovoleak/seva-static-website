@@ -16,15 +16,15 @@ document.addEventListener("DOMContentLoaded", () => {
     terms: {
       title: "Terms & Conditions",
       body: [
-        "Placeholder text. By using SEVA you agree to book services in good faith, pay the agreed deposit, and communicate respectfully with providers.",
-        "Full terms will be published here."
+        "By using SEVA you agree to book services in good faith, pay the agreed deposit, and communicate respectfully with providers.",
+        "Full terms are published on the Terms & Conditions page."
       ]
     },
     privacy: {
       title: "Privacy Policy",
       body: [
-        "Placeholder text. SEVA only collects the information needed to complete your bookings and never sells your personal data.",
-        "The full privacy policy will be published here."
+        "SEVA only collects the information needed to complete your bookings and never sells your personal data.",
+        "The full privacy policy is published on the Privacy Policy page."
       ]
     }
   };
@@ -65,144 +65,28 @@ document.addEventListener("DOMContentLoaded", () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  /* ---------- 2. Navbar & Scroll-Spy & Back to Top ---------- */
-  const navbar = document.getElementById("sv-navbar");
-  const burgerBtn = document.getElementById("sv-burger-btn");
-  const navLinks = document.getElementById("sv-nav-links");
-  const backToTopBtn = document.getElementById("sv-back-to-top");
-  const navAnchors = document.querySelectorAll('.sv-links a[data-nav]');
-  const sections = ["header", "description", "features", "screens", "download"];
-
-  let isMenuOpen = false;
-
-  function updateNavbar() {
-    const y = window.scrollY;
-    const shouldBeSolid = y > 50 || isMenuOpen;
-    navbar.classList.toggle("solid", shouldBeSolid);
-
-    if (backToTopBtn) {
-      backToTopBtn.classList.toggle("show", y > 400);
-    }
-
-    // Scroll-Spy
-    let currentSection = "header";
-    for (const id of sections) {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= 120) {
-        currentSection = id;
-      }
-    }
-
-    navAnchors.forEach((a) => {
-      const target = a.getAttribute("data-nav");
-      if (target === currentSection && !a.classList.contains("sv-btn")) {
-        a.classList.add("active");
-      } else {
-        a.classList.remove("active");
-      }
-    });
-  }
-
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-  updateNavbar();
-
-  // Mobile menu toggle
-  if (burgerBtn && navLinks) {
-    burgerBtn.addEventListener("click", () => {
-      isMenuOpen = !isMenuOpen;
-      burgerBtn.setAttribute("aria-expanded", String(isMenuOpen));
-      navLinks.classList.toggle("open", isMenuOpen);
-      updateNavbar();
-
-      const iconPath = burgerBtn.querySelector("svg path");
-      if (iconPath) {
-        iconPath.setAttribute(
-          "d",
-          isMenuOpen ? "M18 6 6 18M6 6l12 12" : "M3 6h18M3 12h18M3 18h18"
-        );
-      }
-    });
-  }
-
-  // Smooth scrolling for navigation links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (e) => {
-      const href = anchor.getAttribute("href");
-      if (!href || href === "#") return;
-
-      const targetEl = document.querySelector(href);
-      if (targetEl) {
-        e.preventDefault();
-        if (isMenuOpen && navLinks && burgerBtn) {
-          isMenuOpen = false;
-          burgerBtn.setAttribute("aria-expanded", "false");
-          navLinks.classList.remove("open");
-          const iconPath = burgerBtn.querySelector("svg path");
-          if (iconPath) iconPath.setAttribute("d", "M3 6h18M3 12h18M3 18h18");
-          updateNavbar();
-        }
-
-        if (targetEl.classList.contains("sv-accordion-item") && !targetEl.classList.contains("open")) {
-          targetEl.classList.add("open");
-          const header = targetEl.querySelector(".sv-accordion-header");
-          if (header) header.setAttribute("aria-expanded", "true");
-        }
-
-        const navHeight = 85;
-        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
-        window.scrollTo({
-          top: targetTop,
-          behavior: "smooth"
-        });
-      }
-    });
-  });
-
-  // Back to top click
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
-  /* ---------- 3. Extra Dropdown Menu ---------- */
-  const extraDrop = document.getElementById("sv-extra-drop");
-  const dropBtn = document.getElementById("sv-drop-btn");
-
-  if (dropBtn && extraDrop) {
-    dropBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = extraDrop.classList.toggle("open");
-      dropBtn.setAttribute("aria-expanded", String(open));
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!extraDrop.contains(e.target)) {
-        extraDrop.classList.remove("open");
-        dropBtn.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
-  /* ---------- 4. Modals (Mission, Terms, Privacy) ---------- */
+  /* ---------- 2. Shared Overlay Elements ---------- */
   const infoOverlay = document.getElementById("sv-info-modal-overlay");
   const modalTitle = document.getElementById("sv-modal-title");
   const modalBody = document.getElementById("sv-modal-body");
   const modalClose = document.getElementById("sv-modal-close");
+  const lightboxOverlay = document.getElementById("sv-lightbox-overlay");
+  const lightboxPhoneWrapper = document.getElementById("sv-lightbox-phone-wrapper");
+  const lightboxCaption = document.getElementById("sv-lightbox-caption");
+  const lightboxClose = document.getElementById("sv-lightbox-close");
+  const extraDrop = document.getElementById("sv-extra-drop");
+  const dropBtn = document.getElementById("sv-drop-btn");
 
-  function openInfoModal(key) {
-    const data = MODAL_DATA[key];
-    if (!data || !infoOverlay) return;
-
-    modalTitle.textContent = data.title;
-    modalBody.innerHTML = "";
-    data.body.forEach((para) => {
-      const p = document.createElement("p");
-      p.textContent = para;
-      modalBody.appendChild(p);
-    });
-
-    infoOverlay.classList.add("active");
+  /* ---------- 3. Modal Open / Close Helpers ---------- */
+  function openModal(title, bodyHtml) {
+    if (!infoOverlay || !modalTitle || !modalBody) return;
+    if (typeof title === "string" && !title.startsWith("<")) {
+      modalTitle.textContent = title;
+    } else {
+      modalTitle.innerHTML = title;
+    }
+    modalBody.innerHTML = bodyHtml;
+    infoOverlay.classList.add("active", "open");
     document.body.style.overflow = "hidden";
 
     if (extraDrop && dropBtn) {
@@ -211,20 +95,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function closeInfoModal() {
+  function closeModal() {
     if (!infoOverlay) return;
-    infoOverlay.classList.remove("active");
-    infoOverlay.classList.remove("open");
+    infoOverlay.classList.remove("active", "open");
     if (!lightboxOverlay || !lightboxOverlay.classList.contains("active")) {
       document.body.style.overflow = "";
     }
   }
 
-  /* ---------- Coming Soon Modal for Store Buttons ---------- */
-  function showComingSoonModal() {
-    if (!infoOverlay || !modalTitle || !modalBody) return;
+  function openInfoModal(key) {
+    const data = MODAL_DATA[key];
+    if (!data) return;
+    const bodyHtml = data.body.map((p) => `<p>${p}</p>`).join("");
+    openModal(data.title, bodyHtml);
+  }
 
-    modalTitle.innerHTML = `
+  function showComingSoonModal() {
+    const title = `
       <div style="display:flex; align-items:center; gap:12px;">
         <span style="width:42px; height:42px; border-radius:12px; background:rgba(13,150,104,0.12); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -235,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    modalBody.innerHTML = `
+    const body = `
       <div style="padding-top:6px;">
         <p style="font-size:1.02rem; line-height:1.6; color:#374151; margin-bottom:18px;">
           The <strong>SEVA</strong> mobile application is currently in development and will soon be available for download on both the <strong>Apple App Store</strong> and <strong>Google Play Store</strong>.
@@ -268,17 +155,11 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    infoOverlay.classList.add("active");
-    infoOverlay.classList.add("open");
-    document.body.style.overflow = "hidden";
-
-    const dismissBtn = modalBody.querySelector(".sv-modal-dismiss");
-    if (dismissBtn) {
-      dismissBtn.addEventListener("click", closeInfoModal);
-    }
+    openModal(title, body);
+    modalBody.querySelector(".sv-modal-dismiss")?.addEventListener("click", closeModal);
   }
 
-  // Bind store buttons to Coming Soon popup
+  // Modal event listeners
   document.querySelectorAll(".sv-store, [data-action='coming-soon']").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -294,19 +175,189 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (modalClose) {
-    modalClose.addEventListener("click", closeInfoModal);
+  modalClose?.addEventListener("click", closeModal);
+  infoOverlay?.addEventListener("click", (e) => {
+    if (e.target === infoOverlay) closeModal();
+  });
+
+  /* ---------- 4. Action Modals (Dispute, Provider, Deletion) ---------- */
+  const ACTION_MODALS = {
+    "report-dispute": {
+      title: "Report a Service Problem",
+      body: `
+        <p style="margin-bottom:16px; color:#4b5563;">Our customer support and dispute mediation team responds within 24 to 48 hours. Please provide your booking details:</p>
+        <form class="sv-form" onsubmit="event.preventDefault(); this.innerHTML = '<div class=\\'sv-form-success\\'>Thank you. Your dispute ticket has been created (#DISP-2026-849). Our mediation team will contact you and your provider directly.</div>';">
+          <div>
+            <label class="sv-form-label">Booking / Order ID</label>
+            <input type="text" placeholder="e.g. SEVA-7962" required class="sv-form-input">
+          </div>
+          <div>
+            <label class="sv-form-label">Your Phone Number</label>
+            <input type="tel" placeholder="e.g. 012 345 678" required class="sv-form-input">
+          </div>
+          <div>
+            <label class="sv-form-label">Issue Description</label>
+            <textarea rows="3" placeholder="Explain what occurred and what resolution you are requesting..." required class="sv-form-input"></textarea>
+          </div>
+          <button type="submit" class="sv-btn" style="margin-top:8px;">Submit Report to SEVA Care</button>
+        </form>
+      `
+    },
+    "become-provider": {
+      title: "Join the SEVA Verified Provider Network",
+      body: `
+        <p style="margin-bottom:16px; color:#4b5563;">Grow your trade business in Phnom Penh with direct job dispatch, weekly payouts, and verified customer bookings:</p>
+        <form class="sv-form" onsubmit="event.preventDefault(); this.innerHTML = '<div class=\\'sv-form-success\\'>Application received! Our onboarding team will call you within 24 hours to schedule your identity verification and app setup.</div>';">
+          <div>
+            <label class="sv-form-label">Your Full Name (or Company)</label>
+            <input type="text" placeholder="e.g. Dara Chhorn" required class="sv-form-input">
+          </div>
+          <div>
+            <label class="sv-form-label">Phone Number (Telegram)</label>
+            <input type="tel" placeholder="e.g. 012 345 678" required class="sv-form-input">
+          </div>
+          <div>
+            <label class="sv-form-label">Service Trade</label>
+            <select class="sv-form-input" style="background:#fff;">
+              <option>Air Conditioning & Refrigeration</option>
+              <option>Electrical & Wiring</option>
+              <option>Plumbing & Water Systems</option>
+              <option>Automotive & Bike Repair</option>
+              <option>Home & Office Deep Cleaning</option>
+              <option>Appliance Repair</option>
+            </select>
+          </div>
+          <div>
+            <label class="sv-form-label">Primary Operating Khan (Phnom Penh)</label>
+            <input type="text" placeholder="e.g. Chamkarmon, Toul Kork, Daun Penh" required class="sv-form-input">
+          </div>
+          <button type="submit" class="sv-btn" style="margin-top:8px;">Submit Provider Application</button>
+        </form>
+      `
+    },
+    "delete-data": {
+      title: "Request Account & Data Deletion",
+      body: `
+        <p style="margin-bottom:16px; color:#4b5563;">In accordance with your privacy rights, you can request permanent deletion of your profile, chats, and records from SEVA:</p>
+        <form class="sv-form" onsubmit="event.preventDefault(); this.innerHTML = '<div class=\\'sv-form-success\\'>Your data erasure request has been registered. An SMS confirmation with a verification code has been dispatched. Accounts are purged within 7 business days.</div>';">
+          <div>
+            <label class="sv-form-label">Registered Phone Number</label>
+            <input type="tel" placeholder="e.g. 012 345 678" required class="sv-form-input">
+          </div>
+          <div>
+            <label class="sv-form-label">Reason (Optional)</label>
+            <select class="sv-form-input" style="background:#fff;">
+              <option>No longer using the service</option>
+              <option>Privacy concerns</option>
+              <option>Switching phone number</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button type="submit" class="sv-btn" style="background:#dc2626; margin-top:8px;">Confirm Data Deletion Request</button>
+        </form>
+      `
+    }
+  };
+
+  Object.entries(ACTION_MODALS).forEach(([action, config]) => {
+    document.querySelectorAll(`[data-action='${action}']`).forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openModal(config.title, config.body);
+      });
+    });
+  });
+
+  /* ---------- 5. Navbar & Scroll-Spy & Back to Top ---------- */
+  const navbar = document.getElementById("sv-navbar");
+  const burgerBtn = document.getElementById("sv-burger-btn");
+  const navLinks = document.getElementById("sv-nav-links");
+  const backToTopBtn = document.getElementById("sv-back-to-top");
+  const navAnchors = document.querySelectorAll(".sv-links a[data-nav]");
+  const sections = ["header", "description", "features", "screens", "download"];
+
+  let isMenuOpen = false;
+
+  function updateNavbar() {
+    const y = window.scrollY;
+    navbar?.classList.toggle("solid", y > 50 || isMenuOpen);
+    backToTopBtn?.classList.toggle("show", y > 400);
+
+    // Scroll-Spy
+    let currentSection = "header";
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 120) {
+        currentSection = id;
+      }
+    }
+
+    navAnchors.forEach((a) => {
+      const match = a.getAttribute("data-nav") === currentSection && !a.classList.contains("sv-btn");
+      a.classList.toggle("active", match);
+    });
   }
 
-  if (infoOverlay) {
-    infoOverlay.addEventListener("click", (e) => {
-      if (e.target === infoOverlay) {
-        closeInfoModal();
+  function setMenuOpen(open) {
+    isMenuOpen = open;
+    burgerBtn?.setAttribute("aria-expanded", String(open));
+    navLinks?.classList.toggle("open", open);
+    const iconPath = burgerBtn?.querySelector("svg path");
+    if (iconPath) {
+      iconPath.setAttribute("d", open ? "M18 6 6 18M6 6l12 12" : "M3 6h18M3 12h18M3 18h18");
+    }
+    updateNavbar();
+  }
+
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+  updateNavbar();
+
+  burgerBtn?.addEventListener("click", () => setMenuOpen(!isMenuOpen));
+
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+
+      const targetEl = document.querySelector(href);
+      if (targetEl) {
+        e.preventDefault();
+        if (isMenuOpen) setMenuOpen(false);
+
+        if (targetEl.classList.contains("sv-accordion-item") && !targetEl.classList.contains("open")) {
+          targetEl.classList.add("open");
+          targetEl.querySelector(".sv-accordion-header")?.setAttribute("aria-expanded", "true");
+        }
+
+        const navHeight = 85;
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
+      }
+    });
+  });
+
+  backToTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- 6. Extra Dropdown Menu ---------- */
+  if (dropBtn && extraDrop) {
+    dropBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = extraDrop.classList.toggle("open");
+      dropBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!extraDrop.contains(e.target)) {
+        extraDrop.classList.remove("open");
+        dropBtn.setAttribute("aria-expanded", "false");
       }
     });
   }
 
-  /* ---------- 5. Description Tabs ---------- */
+  /* ---------- 7. Description Tabs ---------- */
   const tabButtons = document.querySelectorAll(".sv-tabs button[data-tab]");
   const tabTitle = document.getElementById("sv-tab-title");
   const tabItemsList = document.getElementById("sv-tab-items");
@@ -327,31 +378,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (tabPanel) {
         tabPanel.style.animation = "none";
-        // Trigger reflow to restart animation
         void tabPanel.offsetWidth;
         tabPanel.style.animation = "sv-fade 0.4s ease";
       }
 
       if (tabTitle) tabTitle.textContent = data.title;
       if (tabItemsList) {
-        tabItemsList.innerHTML = "";
-        data.items.forEach((itemText) => {
-          const li = document.createElement("li");
-          li.innerHTML = `
-            <span class="sv-ic-sm">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6 9 17l-5-5"/>
-              </svg>
-            </span>
-            ${itemText}
-          `;
-          tabItemsList.appendChild(li);
-        });
+        tabItemsList.innerHTML = data.items
+          .map(
+            (itemText) => `
+            <li>
+              <span class="sv-ic-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              ${itemText}
+            </li>
+          `
+          )
+          .join("");
       }
     });
   });
 
-  /* ---------- 6. Screenshots Carousel ---------- */
+  /* ---------- 8. Screenshots Carousel ---------- */
   const carousel = document.getElementById("sv-carousel");
   const track = document.getElementById("sv-carousel-track");
   const prevBtn = document.getElementById("sv-carousel-prev");
@@ -386,9 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dot.type = "button";
       dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
       if (i === currentSlide) dot.classList.add("active");
-      dot.addEventListener("click", () => {
-        goToSlide(i);
-      });
+      dot.addEventListener("click", () => goToSlide(i));
       dotsContainer.appendChild(dot);
     }
   }
@@ -406,8 +455,7 @@ document.addEventListener("DOMContentLoaded", () => {
     track.style.transform = `translateX(-${offset}%)`;
 
     if (dotsContainer) {
-      const dots = dotsContainer.querySelectorAll("button");
-      dots.forEach((dot, idx) => {
+      dotsContainer.querySelectorAll("button").forEach((dot, idx) => {
         dot.classList.toggle("active", idx === currentSlide);
       });
     }
@@ -421,23 +469,13 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSlidePositions();
   }
 
-  function nextSlide() {
-    const maxIdx = getMaxIndex();
-    goToSlide(currentSlide >= maxIdx ? 0 : currentSlide + 1);
-  }
-
-  function prevSlide() {
-    const maxIdx = getMaxIndex();
-    goToSlide(currentSlide <= 0 ? maxIdx : currentSlide - 1);
-  }
-
-  if (prevBtn) prevBtn.addEventListener("click", prevSlide);
-  if (nextBtn) nextBtn.addEventListener("click", nextSlide);
+  prevBtn?.addEventListener("click", () => goToSlide(currentSlide - 1));
+  nextBtn?.addEventListener("click", () => goToSlide(currentSlide + 1));
 
   function startAutoplay() {
     stopAutoplay();
     autoplayInterval = setInterval(() => {
-      if (!isPaused) nextSlide();
+      if (!isPaused) goToSlide(currentSlide + 1);
     }, 4000);
   }
 
@@ -464,64 +502,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
     viewport.addEventListener("touchend", (e) => {
       if (touchStartX === null) return;
-      const touchEndX = e.changedTouches[0].clientX;
-      const diff = touchEndX - touchStartX;
+      const diff = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(diff) > 40) {
-        if (diff < 0) nextSlide();
-        else prevSlide();
+        goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
       }
       touchStartX = null;
     }, { passive: true });
   }
 
-  function handleResize() {
+  window.addEventListener("resize", () => {
     const newPerView = calcPerView();
     if (newPerView !== perView) {
       perView = newPerView;
       renderDots();
       updateSlidePositions();
     }
+  });
+
+  if (slides.length > 0) {
+    perView = calcPerView();
+    renderDots();
+    updateSlidePositions();
+    startAutoplay();
   }
 
-  window.addEventListener("resize", handleResize);
-
-  // Initialize Carousel
-  perView = calcPerView();
-  renderDots();
-  updateSlidePositions();
-  startAutoplay();
-
-  /* ---------- 7. Lightbox for Screenshots ---------- */
-  const lightboxOverlay = document.getElementById("sv-lightbox-overlay");
-  const lightboxPhoneWrapper = document.getElementById("sv-lightbox-phone-wrapper");
-  const lightboxCaption = document.getElementById("sv-lightbox-caption");
-  const lightboxClose = document.getElementById("sv-lightbox-close");
-
-  const SCREEN_IMAGES = [
-    "images/01.jpg",
-    "images/02.jpg",
-    "images/03.jpg",
-    "images/04.jpg",
-    "images/05.jpg",
-    "images/06.jpg",
-    "images/07.jpg",
-    "images/08.jpg",
-    "images/09.jpg",
-    "images/10.jpg"
-  ];
-
+  /* ---------- 9. Lightbox for Screenshots ---------- */
   function openLightbox(index) {
     if (!lightboxOverlay || !lightboxPhoneWrapper) return;
-    const imgSrc = SCREEN_IMAGES[index] || `images/${String(index + 1).padStart(2, "0")}.jpg`;
+    const num = String(index + 1).padStart(2, "0");
     lightboxPhoneWrapper.innerHTML = `
       <div class="sv-phone" role="img" aria-label="Screenshot ${index + 1}">
         <div class="sv-screen">
-          <img src="${imgSrc}" alt="Screenshot ${index + 1}" class="sv-screen-img">
+          <img src="images/${num}.jpg" alt="Screenshot ${index + 1}" class="sv-screen-img">
         </div>
       </div>
     `;
     if (lightboxCaption) {
-      lightboxCaption.textContent = `Screen ${String(index + 1).padStart(2, "0")}`;
+      lightboxCaption.textContent = `Screen ${num}`;
     }
     lightboxOverlay.classList.add("active");
     document.body.style.overflow = "hidden";
@@ -542,22 +559,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (lightboxClose) {
-    lightboxClose.addEventListener("click", closeLightbox);
-  }
-
-  if (lightboxOverlay) {
-    lightboxOverlay.addEventListener("click", (e) => {
-      if (e.target === lightboxOverlay) {
-        closeLightbox();
-      }
-    });
-  }
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxOverlay?.addEventListener("click", (e) => {
+    if (e.target === lightboxOverlay) closeLightbox();
+  });
 
   // Escape key closes modals and lightbox
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeInfoModal();
+      closeModal();
       closeLightbox();
       if (extraDrop && dropBtn) {
         extraDrop.classList.remove("open");
@@ -566,7 +576,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* ---------- 8. Stats Animated Count-up ---------- */
+  /* ---------- 10. Stats Animated Count-up ---------- */
   const statsSection = document.getElementById("sv-stats-section");
   const statNumbers = document.querySelectorAll(".sv-stat-num");
   let statsTriggered = false;
@@ -582,34 +592,23 @@ document.addEventListener("DOMContentLoaded", () => {
           const startTime = performance.now();
 
           const configs = Array.from(statNumbers).map((el) => {
-            const hasMin = el.hasAttribute("data-min");
-            const hasMax = el.hasAttribute("data-max");
-            const hasTarget = el.hasAttribute("data-target");
+            const min = parseInt(el.getAttribute("data-min"), 10);
+            const max = parseInt(el.getAttribute("data-max"), 10);
+            const target = parseInt(el.getAttribute("data-target"), 10);
             const suffix = el.getAttribute("data-suffix") || "";
-            const format = el.getAttribute("data-format");
+            const format = el.getAttribute("data-format") || "{min} - {max}";
 
-            if (hasMin && hasMax) {
-              return {
-                type: "range",
-                min: parseInt(el.getAttribute("data-min"), 10) || 0,
-                max: parseInt(el.getAttribute("data-max"), 10) || 0,
-                format: format || "{min} - {max}",
-                suffix: suffix
-              };
-            } else if (hasTarget) {
-              return {
-                type: "single",
-                target: parseInt(el.getAttribute("data-target"), 10) || 0,
-                suffix: suffix
-              };
+            if (!isNaN(min) && !isNaN(max)) {
+              return { type: "range", min, max, format, suffix };
+            }
+            if (!isNaN(target)) {
+              return { type: "single", target, suffix };
             }
             return { type: "static" };
           });
 
           function step(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            // Cubic ease-out: 1 - (1 - progress)^3
+            const progress = Math.min((currentTime - startTime) / duration, 1);
             const ease = 1 - Math.pow(1 - progress, 3);
 
             statNumbers.forEach((el, i) => {
@@ -629,9 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
               }
             });
 
-            if (progress < 1) {
-              requestAnimationFrame(step);
-            }
+            if (progress < 1) requestAnimationFrame(step);
           }
 
           requestAnimationFrame(step);
@@ -642,7 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
     statsObserver.observe(statsSection);
   }
 
-  /* ---------- 9. Scroll Reveal Animations ---------- */
+  /* ---------- 11. Scroll Reveal Animations ---------- */
   const revealElements = document.querySelectorAll(".sv-reveal");
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries) => {
@@ -659,67 +656,14 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.forEach((el) => el.classList.add("visible"));
   }
 
-  /* ---------- 10. Legal Pages: Table of Contents & Scroll-Spy ---------- */
-  const tocLinks = document.querySelectorAll(".sv-toc-link");
-  const tocSelect = document.getElementById("sv-toc-select");
-  const legalSections = Array.from(document.querySelectorAll(".sv-legal-content section[id], .sv-legal-content div[id]"));
-
-  function updateLegalTOC() {
-    if (legalSections.length === 0) return;
-    let currentId = legalSections[0].id;
-    for (const sec of legalSections) {
-      if (sec.getBoundingClientRect().top <= 140) {
-        currentId = sec.id;
-      }
-    }
-    tocLinks.forEach((link) => {
-      const href = link.getAttribute("href");
-      if (href === `#${currentId}`) {
-        link.classList.add("active");
-      } else {
-        link.classList.remove("active");
-      }
-    });
-    if (tocSelect) {
-      tocSelect.value = `#${currentId}`;
-    }
-  }
-
-  if (legalSections.length > 0) {
-    window.addEventListener("scroll", updateLegalTOC, { passive: true });
-    updateLegalTOC();
-  }
-
-  if (tocSelect) {
-    tocSelect.addEventListener("change", (e) => {
-      const targetId = e.target.value;
-      if (targetId && targetId.startsWith("#")) {
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          if (targetEl.classList.contains("sv-accordion-item") && !targetEl.classList.contains("open")) {
-            targetEl.classList.add("open");
-            const header = targetEl.querySelector(".sv-accordion-header");
-            if (header) header.setAttribute("aria-expanded", "true");
-          }
-          const offset = window.innerWidth < 992 ? 145 : 90;
-          const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: "smooth" });
-        }
-      }
-    });
-  }
-
-  /* ---------- 11. Terms Accordions & Expand/Collapse All ---------- */
+  /* ---------- 12. Terms Accordions & Expand/Collapse All ---------- */
   const accordionItems = document.querySelectorAll(".sv-accordion-item");
   accordionItems.forEach((item) => {
     const header = item.querySelector(".sv-accordion-header");
-    if (header) {
-      header.addEventListener("click", () => {
-        const isOpen = item.classList.contains("open");
-        item.classList.toggle("open", !isOpen);
-        header.setAttribute("aria-expanded", String(!isOpen));
-      });
-    }
+    header?.addEventListener("click", () => {
+      const isOpen = item.classList.toggle("open");
+      header.setAttribute("aria-expanded", String(isOpen));
+    });
   });
 
   const toggleAllBtn = document.getElementById("sv-toggle-accordions");
@@ -729,16 +673,13 @@ document.addEventListener("DOMContentLoaded", () => {
       allExpanded = !allExpanded;
       accordionItems.forEach((item) => {
         item.classList.toggle("open", allExpanded);
-        const header = item.querySelector(".sv-accordion-header");
-        if (header) {
-          header.setAttribute("aria-expanded", String(allExpanded));
-        }
+        item.querySelector(".sv-accordion-header")?.setAttribute("aria-expanded", String(allExpanded));
       });
       toggleAllBtn.textContent = allExpanded ? "Collapse all" : "Expand all";
     });
   }
 
-  /* ---------- 12. Terms Audience Tabs (All / Customers / Providers) ---------- */
+  /* ---------- 13. Terms Audience Tabs (All / Customers / Providers) ---------- */
   const audienceTabs = document.querySelectorAll(".sv-audience-tab");
   if (audienceTabs.length > 0) {
     audienceTabs.forEach((tab) => {
@@ -749,20 +690,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         accordionItems.forEach((item) => {
           const itemRole = item.getAttribute("data-role");
-          if (role === "all" || !itemRole || itemRole === "all" || itemRole === role) {
-            item.style.display = "";
-            if (role !== "all") {
-              item.classList.add("open");
-            }
-          } else {
-            item.style.display = "none";
+          const match = role === "all" || !itemRole || itemRole === "all" || itemRole === role;
+          item.style.display = match ? "" : "none";
+          if (match && role !== "all") {
+            item.classList.add("open");
           }
         });
       });
     });
   }
 
-  /* ---------- 13. Toast Notification Helper ---------- */
+  /* ---------- 14. Toast Notification Helper ---------- */
   let toastEl = document.getElementById("sv-toast");
   if (!toastEl) {
     toastEl = document.createElement("div");
@@ -779,125 +717,4 @@ document.addEventListener("DOMContentLoaded", () => {
       toastEl.classList.remove("show");
     }, 3200);
   }
-
-  /* ---------- 14. Cookie Preferences Save ---------- */
-  const saveCookieBtn = document.getElementById("sv-save-cookies");
-  if (saveCookieBtn) {
-    saveCookieBtn.addEventListener("click", () => {
-      const analyticsChecked = document.getElementById("sv-cookie-analytics")?.checked;
-      try {
-        localStorage.setItem("seva_cookie_analytics", analyticsChecked ? "true" : "false");
-      } catch (e) {}
-      showToast("Cookie preferences saved successfully!");
-    });
-  }
-
-  /* ---------- 15. Interactive Action Modals ---------- */
-  document.querySelectorAll("[data-action='report-dispute']").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const modalOverlay = document.getElementById("sv-info-modal-overlay");
-      const modalTitle = document.getElementById("sv-modal-title");
-      const modalBody = document.getElementById("sv-modal-body");
-      if (modalOverlay && modalTitle && modalBody) {
-        modalTitle.textContent = "Report a Service Problem";
-        modalBody.innerHTML = `
-          <p style="margin-bottom: 16px; color: #4b5563;">Our customer support and dispute mediation team responds within 24 to 48 hours. Please provide your booking details:</p>
-          <form id="sv-dispute-form" style="display:flex; flex-direction:column; gap:12px;" onsubmit="event.preventDefault(); this.innerHTML = '<div style=\\'background:rgba(13,150,104,0.1); color:#0d9668; padding:16px; border-radius:10px; font-weight:600; text-align:center;\\'>Thank you. Your dispute ticket has been created (#DISP-2026-849). Our mediation team will contact you and your provider directly.</div>';">
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Booking / Order ID</label>
-              <input type="text" placeholder="e.g. SEVA-7962" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
-            </div>
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Your Phone Number</label>
-              <input type="tel" placeholder="e.g. 012 345 678" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
-            </div>
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Issue Description</label>
-              <textarea rows="3" placeholder="Explain what occurred and what resolution you are requesting..." required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;"></textarea>
-            </div>
-            <button type="submit" class="sv-btn" style="margin-top:8px;">Submit Report to SEVA Care</button>
-          </form>
-        `;
-        modalOverlay.classList.add("open");
-        document.body.style.overflow = "hidden";
-      }
-    });
-  });
-
-  document.querySelectorAll("[data-action='delete-data']").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const modalOverlay = document.getElementById("sv-info-modal-overlay");
-      const modalTitle = document.getElementById("sv-modal-title");
-      const modalBody = document.getElementById("sv-modal-body");
-      if (modalOverlay && modalTitle && modalBody) {
-        modalTitle.textContent = "Request Account & Data Deletion";
-        modalBody.innerHTML = `
-          <p style="margin-bottom: 16px; color: #4b5563;">In accordance with your privacy rights, you can request permanent deletion of your profile, chats, and records from SEVA:</p>
-          <form id="sv-deletion-form" style="display:flex; flex-direction:column; gap:12px;" onsubmit="event.preventDefault(); this.innerHTML = '<div style=\\'background:rgba(13,150,104,0.1); color:#0d9668; padding:16px; border-radius:10px; font-weight:600; text-align:center;\\'>Your data erasure request has been registered. An SMS confirmation with a verification code has been dispatched. Accounts are purged within 7 business days.</div>';">
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Registered Phone Number</label>
-              <input type="tel" placeholder="e.g. 012 345 678" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
-            </div>
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Reason (Optional)</label>
-              <select style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; background:#fff;">
-                <option>No longer using the service</option>
-                <option>Privacy concerns</option>
-                <option>Switching phone number</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <button type="submit" class="sv-btn" style="background:#dc2626; margin-top:8px;">Confirm Data Deletion Request</button>
-          </form>
-        `;
-        modalOverlay.classList.add("open");
-        document.body.style.overflow = "hidden";
-      }
-    });
-  });
-
-  document.querySelectorAll("[data-action='become-provider']").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const modalOverlay = document.getElementById("sv-info-modal-overlay");
-      const modalTitle = document.getElementById("sv-modal-title");
-      const modalBody = document.getElementById("sv-modal-body");
-      if (modalOverlay && modalTitle && modalBody) {
-        modalTitle.textContent = "Join the SEVA Verified Provider Network";
-        modalBody.innerHTML = `
-          <p style="margin-bottom: 16px; color: #4b5563;">Grow your trade business in Phnom Penh with direct job dispatch, weekly payouts, and verified customer bookings:</p>
-          <form style="display:flex; flex-direction:column; gap:12px;" onsubmit="event.preventDefault(); this.innerHTML = '<div style=\\'background:rgba(13,150,104,0.1); color:#0d9668; padding:16px; border-radius:10px; font-weight:600; text-align:center;\\'>Application received! Our onboarding team will call you within 24 hours to schedule your identity verification and app setup.</div>';">
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Your Full Name (or Company)</label>
-              <input type="text" placeholder="e.g. Dara Chhorn" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
-            </div>
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Phone Number (Telegram)</label>
-              <input type="tel" placeholder="e.g. 012 345 678" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
-            </div>
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Service Trade</label>
-              <select style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; background:#fff;">
-                <option>Air Conditioning & Refrigeration</option>
-                <option>Electrical & Wiring</option>
-                <option>Plumbing & Water Systems</option>
-                <option>Automotive & Bike Repair</option>
-                <option>Home & Office Deep Cleaning</option>
-                <option>Appliance Repair</option>
-              </select>
-            </div>
-            <div>
-              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:#2c3f96;">Primary Operating Khan (Phnom Penh)</label>
-              <input type="text" placeholder="e.g. Chamkarmon, Toul Kork, Daun Penh" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
-            </div>
-            <button type="submit" class="sv-btn" style="margin-top:8px;">Submit Provider Application</button>
-          </form>
-        `;
-        modalOverlay.classList.add("open");
-        document.body.style.overflow = "hidden";
-      }
-    });
-  });
 });
