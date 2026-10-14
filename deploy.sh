@@ -30,3 +30,15 @@ sudo chown -R www-data:www-data "$WEB_ROOT"
 sudo systemctl reload nginx
 echo "Nginx reloaded successfully!"
 echo "Deployment complete!"
+
+# Test deployment health via curl
+HTTP_STATUS=$(curl -o /dev/null -s -w "%{http_code}\n" http://localhost:81)
+if [ "$HTTP_STATUS" -eq 200 ]; then
+    echo "Health check passed: Website is returning HTTP 200 OK"
+else
+    echo "Health check failed: Received HTTP status $HTTP_STATUS"
+    exit 1
+fi
+
+LOG_FILE="/var/www/seva_backups/deployment.log"
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Deployment completed successfully." >> "$LOG_FILE"
