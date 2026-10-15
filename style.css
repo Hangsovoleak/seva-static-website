@@ -1163,6 +1163,7 @@ p {
   color: var(--primary);
   font-size: 1.3rem;
   margin-bottom: 14px;
+  padding-right: 32px;
 }
 
 .sv-modal p + p {

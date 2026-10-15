@@ -80,10 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- 3. Modal Open / Close Helpers ---------- */
   function openModal(title, bodyHtml) {
     if (!infoOverlay || !modalTitle || !modalBody) return;
-    if (typeof title === "string" && !title.startsWith("<")) {
-      modalTitle.textContent = title;
-    } else {
+    const isHtml = typeof title === "string" && (title.trim().startsWith("<") || /<[a-z][\s\S]*>/i.test(title));
+    if (isHtml) {
       modalTitle.innerHTML = title;
+    } else {
+      modalTitle.textContent = title;
     }
     modalBody.innerHTML = bodyHtml;
     infoOverlay.classList.add("active", "open");
@@ -110,17 +111,20 @@ document.addEventListener("DOMContentLoaded", () => {
     openModal(data.title, bodyHtml);
   }
 
-  function showComingSoonModal() {
+  function showComingSoonModal(clickedStore = "") {
+    const isAppStore = /app store/i.test(clickedStore);
+    const isGooglePlay = /google play/i.test(clickedStore);
+
     const title = `
       <div style="display:flex; align-items:center; gap:12px;">
-        <span style="width:42px; height:42px; border-radius:12px; background:rgba(234,196,82,0.16); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="width:42px; height:42px; border-radius:12px; background:rgba(234,196,82,0.2); color:var(--accent-dark); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
           </svg>
         </span>
         <span style="font-size:1.35rem; font-weight:700; color:var(--primary);">Coming Soon!</span>
       </div>
-    `;
+    `.trim();
 
     const body = `
       <div style="padding-top:6px;">
@@ -129,11 +133,11 @@ document.addEventListener("DOMContentLoaded", () => {
         </p>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
-          <span style="display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; color:#1e293b; padding:8px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;">
+          <span style="display:inline-flex; align-items:center; gap:8px; background:${isAppStore ? "rgba(234,196,82,0.18)" : "#f1f5f9"}; color:${isAppStore ? "var(--primary-dark)" : "#1e293b"}; border:${isAppStore ? "1px solid rgba(234,196,82,0.45)" : "1px solid transparent"}; padding:8px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8s2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
             App Store • Coming Soon
           </span>
-          <span style="display:inline-flex; align-items:center; gap:8px; background:#f1f5f9; color:#1e293b; padding:8px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;">
+          <span style="display:inline-flex; align-items:center; gap:8px; background:${isGooglePlay ? "rgba(234,196,82,0.18)" : "#f1f5f9"}; color:${isGooglePlay ? "var(--primary-dark)" : "#1e293b"}; border:${isGooglePlay ? "1px solid rgba(234,196,82,0.45)" : "1px solid transparent"}; padding:8px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.3 11.3 2.4 2.4-11 6.3 8.6-8.7zm3.6-3.6 2.9 1.7c.8.5.8 1.6 0 2.1l-2.9 1.7-2.6-2.6 2.6-2.9zM6.3 2.2l11 6.3-2.4 2.4-8.6-8.7z"/></svg>
             Google Play • Coming Soon
           </span>
@@ -163,7 +167,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".sv-store, [data-action='coming-soon']").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
-      showComingSoonModal();
+      const storeLabel = btn.getAttribute("aria-label") || btn.innerText || "";
+      showComingSoonModal(storeLabel);
     });
   });
 
