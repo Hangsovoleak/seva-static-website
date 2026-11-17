@@ -1,0 +1,25 @@
+name: Test Self-hosted Runner
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Ubuntu system
+        run: |
+          echo "Hello from SEVA CI/CD!"
+          whoami
+          hostname
+          pwd
+
+      - name: Check project files
+        run: |
+          ls -la
