@@ -1,0 +1,72 @@
+name: Deploy SEVA Website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seva-production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Ubuntu Server
+    runs-on: self-hosted
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy SEVA website
+        run: |
+          set -euo pipefail
+
+          WEB_ROOT="/var/www/seva"
+          BACKUP_ROOT="/var/www/seva_backups"
+          TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+
+          echo "Starting SEVA deployment..."
+
+          # Create backup
+          mkdir -p "$BACKUP_ROOT"
+
+          tar -czf "$BACKUP_ROOT/seva-$TIMESTAMP.tar.gz" \
+            -C "$WEB_ROOT" \
+            index.html \
+            mission-vision.html \
+            privacy.html \
+            terms.html \
+            assets
+
+          echo "Backup created successfully."
+
+          # Synchronize website assets
+          rsync -av --delete \
+            "$GITHUB_WORKSPACE/assets/" \
+            "$WEB_ROOT/assets/"
+
+          # Deploy HTML pages
+          install -m 644 index.html "$WEB_ROOT/"
+          install -m 644 mission-vision.html "$WEB_ROOT/"
+          install -m 644 privacy.html "$WEB_ROOT/"
+          install -m 644 terms.html "$WEB_ROOT/"
+
+          # Set correct permissions
+          find "$WEB_ROOT/assets" -type d -exec chmod 755 {} \;
+          find "$WEB_ROOT/assets" -type f -exec chmod 644 {} \;
+
+          echo "Website files deployed."
+
+      - name: Verify website
+        run: |
+          echo "Checking Nginx..."
+
+          curl -fsS http://127.0.0.1:81/ -o /dev/null
+
+          echo "SEVA deployment successful!"
