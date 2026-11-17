@@ -538,7 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxPhoneWrapper.innerHTML = `
       <div class="sv-phone" role="img" aria-label="Screenshot ${index + 1}">
         <div class="sv-screen">
-          <img src="images/${num}.jpg" alt="Screenshot ${index + 1}" class="sv-screen-img">
+          <img src="assets/images/${num}.jpg" alt="Screenshot ${index + 1}" class="sv-screen-img">
         </div>
       </div>
     `;
