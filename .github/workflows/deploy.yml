@@ -46,7 +46,7 @@ jobs:
 
           echo "Backup created successfully."
 
-          # Synchronize website assets
+          # Deploy assets
           rsync -av --delete \
             "$GITHUB_WORKSPACE/assets/" \
             "$WEB_ROOT/assets/"
@@ -57,7 +57,7 @@ jobs:
           install -m 644 privacy.html "$WEB_ROOT/"
           install -m 644 terms.html "$WEB_ROOT/"
 
-          # Set correct permissions
+          # Set permissions
           find "$WEB_ROOT/assets" -type d -exec chmod 755 {} \;
           find "$WEB_ROOT/assets" -type f -exec chmod 644 {} \;
 
