@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: self-hosted
@@ -21,5 +24,4 @@ jobs:
           pwd
 
       - name: Check project files
-        run: |
-          ls -la
+        run: ls -la
